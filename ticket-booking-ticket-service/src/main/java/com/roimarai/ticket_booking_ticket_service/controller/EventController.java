@@ -16,6 +16,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 
@@ -79,7 +80,7 @@ public class EventController {
             if (event.isEmpty()){
                 throw new ResourceNotFoundException("Event not found with id: " + id);
             }
-            redisTemplate.opsForValue().set(key,event.get());
+            redisTemplate.opsForValue().set(key,event.get(), Duration.ofMinutes(1));
             return event.get();
         }
     }
