@@ -31,10 +31,10 @@ public class ReservationService {
     }
 
     @Transactional
-    public ReservationResult reserveTicketForEvent(Long id, ReservationRequest request){
-        Optional<Event> event = eventRepository.findWithLockById(id);
+    public ReservationResult reserveTicketForEvent(Long eventId, ReservationRequest request){
+        Optional<Event> event = eventRepository.findWithLockById(eventId);
         if (event.isEmpty()){
-            throw new ResourceNotFoundException("Event not found with id: " + id);
+            throw new ResourceNotFoundException("Event not found with id: " + eventId);
         }
         Event currentEvent = event.get();
 
@@ -51,7 +51,7 @@ public class ReservationService {
             reservation.setStatus("RESERVED");
             reservationRepository.save(reservation);
 
-            String key = "event:" + id;
+            String key = "event:" + eventId;
             redisTemplate.delete(key);
 
             BigDecimal totalPrice = currentEvent.getPrice().multiply(BigDecimal.valueOf(request.seatCount()));

@@ -75,19 +75,18 @@ public class EventController {
         Object cachedEvent = redisTemplate.opsForValue().get(key);
         if (cachedEvent != null){
             return (Event) cachedEvent;
-        }else{
-            Optional<Event> event = eventRepository.findById(id);
-            if (event.isEmpty()){
-                throw new ResourceNotFoundException("Event not found with id: " + id);
-            }
-            redisTemplate.opsForValue().set(key,event.get(), Duration.ofMinutes(1));
-            return event.get();
         }
+        Optional<Event> event = eventRepository.findById(id);
+        if (event.isEmpty()){
+            throw new ResourceNotFoundException("Event not found with id: " + id);
+        }
+        redisTemplate.opsForValue().set(key,event.get(), Duration.ofMinutes(1));
+        return event.get();
     }
 
     @PostMapping("/events/{id}/reserve")
-    public ResponseEntity<Reservation> reserve(@PathVariable("id") Long id, @RequestBody ReservationRequest request){
-        ReservationResult result = reservationService.reserveTicketForEvent(id, request);
+    public ResponseEntity<Reservation> reserve(@PathVariable("id") Long eventId, @RequestBody ReservationRequest request){
+        ReservationResult result = reservationService.reserveTicketForEvent(eventId, request);
 
         purchaseEventProducer.publishPurchaseRequested(new PurchaseRequestedEvent(
                 result.reservation().getId(),
