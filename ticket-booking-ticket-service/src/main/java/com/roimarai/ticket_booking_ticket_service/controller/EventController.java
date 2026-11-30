@@ -102,7 +102,7 @@ public class EventController {
     public ResponseEntity<Void> deleteEvent(@PathVariable("id") Long id){
         Optional<Event> event = eventRepository.findById(id);
         if (event.isEmpty()){
-            throw new ResourceNotFoundException("Event not found with id:"+id);
+            throw new ResourceNotFoundException("Event not found with id: "+id);
         }
         else
         {
