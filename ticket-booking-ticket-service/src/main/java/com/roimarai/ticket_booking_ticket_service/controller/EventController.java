@@ -69,16 +69,16 @@ public class EventController {
     }
 
     @GetMapping("/events/{id}")
-    public Event getEvent(@PathVariable("id") Long id){
-        String key = "event:" + id;
+    public Event getEvent(@PathVariable("id") Long eventId){
+        String key = "event:" + eventId;
 
         Object cachedEvent = redisTemplate.opsForValue().get(key);
         if (cachedEvent != null){
             return (Event) cachedEvent;
         }
-        Optional<Event> event = eventRepository.findById(id);
+        Optional<Event> event = eventRepository.findById(eventId);
         if (event.isEmpty()){
-            throw new ResourceNotFoundException("Event not found with id: " + id);
+            throw new ResourceNotFoundException("Event not found with id: " + eventId);
         }
         redisTemplate.opsForValue().set(key,event.get(), Duration.ofMinutes(1));
         return event.get();
@@ -99,14 +99,14 @@ public class EventController {
     }
 
     @DeleteMapping("/events/{id}")
-    public ResponseEntity<Void> deleteEvent(@PathVariable("id") Long id){
-        Optional<Event> event = eventRepository.findById(id);
+    public ResponseEntity<Void> deleteEvent(@PathVariable("id") Long eventId){
+        Optional<Event> event = eventRepository.findById(eventId);
         if (event.isEmpty()){
-            throw new ResourceNotFoundException("Event not found with id: "+id);
+            throw new ResourceNotFoundException("Event not found with id: "+eventId);
         }
         else
         {
-            eventRepository.deleteById(id);
+            eventRepository.deleteById(eventId);
             return ResponseEntity.noContent().build();
         }
     }
