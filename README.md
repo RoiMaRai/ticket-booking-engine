@@ -56,3 +56,17 @@ Ticket Service (8082):
 - GET /events/pricesum
 - POST /events/{id}/reserve
 - GET /reservations
+
+## Roadmap
+
+This project is actively being built in public. Current progress toward the final distributed architecture:
+
+- [x] REST APIs & Database integration (PostgreSQL)
+- [x] JWT Authentication
+- [x] Caching layer (Redis)
+- [x] Event-driven messaging (Kafka)
+- [ ] API Gateway (Spring Cloud Gateway)
+- [ ] Containerization (Docker & Docker Compose)
+- [ ] CI/CD Pipeline (GitHub Actions)
+- [ ] Monitoring & Metrics (Prometheus & Grafana)
+- [ ] Orchestration (Kubernetes / Minikube)
